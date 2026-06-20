@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBin - Premium Smart Waste Management</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo" onclick="showPage('homeView'); return false;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Eco<span>Bin</span>
+        </a>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('homeView'); return false;">Home</a>
+            <a href="#features" onclick="showPage('homeView')">Features</a>
+            <a href="#locator" onclick="showPage('homeView')">Live App</a>
+            <a href="#stats" onclick="showPage('homeView')">Impact</a>
+            <a href="#" id="nav-login" onclick="showPage('loginView'); return false;" style="font-weight: 600; text-decoration: none; color: var(--primary); border: 2px solid var(--primary); padding: 8px 24px; border-radius: 50px; transition: all 0.3s; display: inline-flex; align-items: center;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.boxShadow='0 4px 12px rgba(16, 185, 129, 0.2)'" onmouseout="this.style.background='white'; this.style.color='var(--primary)'; this.style.boxShadow='none'">Sign In</a>
+            <a href="#" id="nav-participate" onclick="showPage('participateView'); return false;" class="btn-nav">Join Program</a>
+            <a href="#" id="nav-profile" onclick="showPage('profileView'); return false;" style="display: none; font-weight: 600; text-decoration: none; color: var(--primary); border: 2px solid var(--primary); padding: 8px 24px; border-radius: 50px; transition: all 0.3s; align-items: center;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.boxShadow='0 4px 12px rgba(16, 185, 129, 0.2)'" onmouseout="this.style.background='white'; this.style.color='var(--primary)'; this.style.boxShadow='none'">My Profile</a>
+            <a href="#" id="nav-logout" onclick="logout(); return false;" style="display: none; font-weight: 600; text-decoration: none; color: #f43f5e; padding: 8px 12px; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Logout</a>
+        </div>
+    </nav>
+
+    <main id="homeView">
+    <section class="hero">
+        <div class="hero-content reveal-left">
+            <div class="badge">IoT Enabled Waste Management</div>
+            <h1>Smart cities start with <span>Clean Streets.</span></h1>
+            <p>Our intelligent waste management platform uses real-time IoT sensors to track bin capacities, optimize routes, and keep your community spotless.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;" class="button-group">
+                <a href="#locator" style="padding: 1rem 2rem; background: var(--primary); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; box-shadow: 0 10px 20px rgba(16,185,129,0.3); transition: all 0.3s;">Explore Map Live</a>
+                <a href="#features" style="padding: 1rem 2rem; background: var(--surface); color: var(--text-main); text-decoration: none; border-radius: 50px; font-weight: 600; border: 1px solid var(--border); transition: all 0.3s;">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image reveal-right">
+            <!-- Simulated App UI Graphic -->
+            <div style="width: 400px; height: 500px; background: var(--surface); border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.08); border: 8px solid #f1f5f9; position: relative; overflow: hidden; margin: 0 auto;">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 100%; object-fit: cover; filter: opacity(0.8);" alt="Map">
+                <div style="position: absolute; bottom: -20px; left: 0; width: 100%; height: 60%; background: linear-gradient(to top, white 50%, transparent); z-index: 2;"></div>
+            </div>
+            
+            <div class="floating-card card-top">
+                <div class="icon-box" style="color: var(--organic); background: #ecfdf5;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 9h9l-7.2 5.3 2.8 8.7-7.6-5.5-7.6 5.5 2.8-8.7-7.2-5.3h9z"></path></svg>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.9rem; color: var(--text-muted);">Central Park Bin</h4>
+                    <p style="font-weight: 700; font-size: 1.1rem; color: var(--organic);">25% Capacity</p>
+                </div>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <div class="icon-box" style="color: var(--general); background: #fff1f2;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.9rem; color: var(--text-muted);">Station Bin Alert</h4>
+                    <p style="font-weight: 700; font-size: 1.1rem; color: var(--general);">Needs Pickup (95%)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header reveal">
+            <h2>Why Choose EcoBin?</h2>
+            <p>We blend modern software with durable hardware to create a seamless ecosystem that benefits citizens and municipalities alike.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card reveal" style="transition-delay: 0.1s;">
+                <div class="feature-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                </div>
+                <h3>Real-Time Analytics</h3>
+                <p>Built-in ultrasonic sensors monitor waste levels 24/7, providing accurate data to completely eliminate overflowing bins.</p>
+            </div>
+            <div class="feature-card reveal" style="transition-delay: 0.3s;">
+                <div class="feature-icon" style="color: var(--secondary);">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <h3>Optimized Routing</h3>
+                <p>AI algorithms calculate the most efficient collection routes based on live bin capacities, reducing fuel consumption by 40%.</p>
+            </div>
+            <div class="feature-card reveal" style="transition-delay: 0.5s;">
+                <div class="feature-icon" style="color: #8b5cf6;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>Community Rewards</h3>
+                <p>Citizens who use the locator and properly separate requested waste earn reward points redeemable at local eco-friendly local businesses.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Interactive UI Section -->
+    <section id="locator" class="app-section">
+        <div class="section-header reveal">
+            <h2>Live Tracking Platform</h2>
+            <p>Experience the citizen interface. The map below actively tracks your location and fetches real-time sensor data from nearby simulated bins.</p>
+        </div>
+
+        <div class="app-wrapper reveal" style="transition-delay: 0.2s;">
+            <!-- Left Sidebar -->
+            <div class="app-sidebar">
+                <div class="app-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h3 style="font-size: 1.2rem; font-weight: 700;">Nearest Bins</h3>
+                        <div class="tracking-status">
+                            <div class="dot"></div> Live GPS Active
+                        </div>
+                    </div>
+                    <button onclick="openRequestModal()" style="background: var(--bg-color); color: var(--primary-dark); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        Raise Concern
+                    </button>
+                </div>
+                
+                <div class="filter-container">
+                    <div class="pill active organic" onclick="toggleFilter(this, 'organic')">🟢 Organic</div>
+                    <div class="pill active recyclable" onclick="toggleFilter(this, 'recyclable')">🔵 Recyclable</div>
+                    <div class="pill active general" onclick="toggleFilter(this, 'general')">🔴 General</div>
+                </div>
+
+                <div class="locations-list" id="binList">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        Connecting to sensors...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Map Area -->
+            <div class="app-map-area">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Raise Concern Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Raise a Concern</h3>
+                <button class="close-btn" onclick="closeRequestModal()">&times;</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Request a new dustbin or report an area in your locality that needs urgent attention.</p>
+            
+            <form id="requestForm" onsubmit="submitConcern(event)">
+                <div class="form-group">
+                    <label>Concern Type</label>
+                    <select required>
+                        <option value="new_bin">Request New Dustbin</option>
+                        <option value="missing_bin">Missing/Stolen Dustbin</option>
+                        <option value="overflowing">Chronic Filthy Area</option>
+                        <option value="other">Other Concern</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Locality / Address</label>
+                    <input type="text" placeholder="e.g., Near Sector 4 Park Gate" required>
+                </div>
+                <div class="form-group">
+                    <label>Additional Details</label>
+                    <textarea rows="3" placeholder="Please describe the issue..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtnText">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Form moved to participateView page -->
+
+    <!-- Impact Data Section -->
+    <section id="stats" class="impact-data-section reveal" style="margin: 0 5% 6rem; background: var(--text-main); border-radius: 30px; padding: 5rem 4rem; color: white; box-shadow: 0 30px 60px rgba(0,0,0,0.15); position: relative; overflow: hidden; text-align: center;">
+        <div style="position: absolute; top: -50%; right: -10%; width: 50%; height: 200%; background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%); transform: rotate(45deg); z-index: 1;"></div>
+        
+        <div style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: white;">What impact can it create if we save this much data?</h2>
+            <p style="font-size: 1.15rem; color: #cbd5e1; line-height: 1.8; margin-bottom: 2.5rem;">
+                By centrally aggregating real-time bin capacities and optimizing collection routes, we don't just eliminate overflowing garbage—we fundamentally transform city logistics. Predictive data modeling creates a <strong style="color: var(--primary);">40% reduction in fleet fuel consumption</strong>, lowers urban traffic congestion, and reallocates municipal labor to areas that truly need human attention.
+            </p>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <div style="background: var(--surface); padding: 1.5rem 2rem; border-radius: 16px; border: 1px solid var(--border); flex: 1; min-width: 250px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📉</div>
+                    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.3rem;">Logistics Optimized</div>
+                    <div style="font-size: 0.95rem; color: #94a3b8; line-height: 1.5;">Trucks only deploy to routes and sectors where bins exceed 80% capacity.</div>
+                </div>
+                <div style="background: var(--surface); padding: 1.5rem 2rem; border-radius: 16px; border: 1px solid var(--border); flex: 1; min-width: 250px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌍</div>
+                    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.3rem;">Predictive Analytics</div>
+                    <div style="font-size: 0.95rem; color: #94a3b8; line-height: 1.5;">Identifying waste generation hotspots for smarter long-term urban planning.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <main id="participateView" style="display: none; padding: 8rem 5% 4rem; min-height: 100vh; background: var(--bg-color);">
+        <div class="section-header reveal active" style="margin-bottom: 2rem;">
+            <a href="#" onclick="showPage('homeView'); return false;" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; color: var(--text-main); font-weight: 600; text-decoration: none; padding: 8px 20px; border: 1px solid var(--border); border-radius: 50px; background: var(--surface); box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: transform 0.2s; font-size: 0.9rem;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Home
+            </a>
+            <h2>Join EcoBin Program</h2>
+            <p>Register to start earning rewards for mindful waste disposal in your community.</p>
+        </div>
+
+
+    <!-- Rewards & Leaderboard Section -->
+    <section id="rewards" class="rewards-section" style="padding-top: 1rem; padding-bottom: 2rem;">
+        <div class="section-header reveal">
+            <h2>Participate Now With Us</h2>
+            <p>Join the movement! Properly sort your waste, track your impact, and earn exclusive rewards from our local eco-partners.</p>
+        </div>
+
+        <div class="rewards-container reveal" style="transition-delay: 0.2s;">
+            <!-- Leaderboard -->
+            <div class="leaderboard-card">
+                <div class="card-header">
+                    <h3>🏆 Top Eco-Warriors</h3>
+                    <p>This week's community leaders</p>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="lb-item rank-1">
+                        <div class="lb-rank">1</div>
+                        <div class="lb-user">
+                            <div class="lb-avatar" style="background:var(--primary)">A</div>
+                            <div class="lb-details">
+                                <h4>Arjun M.</h4>
+                                <span>24 Bins Reported</span>
+                            </div>
+                        </div>
+                        <div class="lb-points">2,450 pts</div>
+                    </div>
+                    <div class="lb-item rank-2">
+                        <div class="lb-rank">2</div>
+                        <div class="lb-user">
+                            <div class="lb-avatar" style="background:var(--secondary)">S</div>
+                            <div class="lb-details">
+                                <h4>Sarah K.</h4>
+                                <span>18 Bins Reported</span>
+                            </div>
+                        </div>
+                        <div class="lb-points">1,890 pts</div>
+                    </div>
+                    <div class="lb-item rank-3">
+                        <div class="lb-rank">3</div>
+                        <div class="lb-user">
+                            <div class="lb-avatar" style="background:var(--organic)">P</div>
+                            <div class="lb-details">
+                                <h4>Priya D.</h4>
+                                <span>15 Bins Reported</span>
+                            </div>
+                        </div>
+                        <div class="lb-points">1,500 pts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Catalog -->
+            <div class="rewards-catalog">
+                <div class="card-header">
+                    <h3>🎁 Unlock Rewards</h3>
+                    <p>Redeem your points locally</p>
+                </div>
+                <div class="rewards-grid">
+                    <div class="reward-item">
+                        <div class="reward-icon">☕</div>
+                        <div class="reward-info">
+                            <h4>Free Coffee</h4>
+                            <p>Green Bean Cafe</p>
+                        </div>
+                        <div class="reward-cost">500 pts</div>
+                    </div>
+                    <div class="reward-item">
+                        <div class="reward-icon">🚇</div>
+                        <div class="reward-info">
+                            <h4>Transit Pass</h4>
+                            <p>City Metro 1 Day</p>
+                        </div>
+                        <div class="reward-cost">1200 pts</div>
+                    </div>
+                    <div class="reward-item">
+                        <div class="reward-icon">🌱</div>
+                        <div class="reward-info">
+                            <h4>Plant a Tree</h4>
+                            <p>In your name</p>
+                        </div>
+                        <div class="reward-cost">2000 pts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        
+        <div style="max-width: 600px; margin: 0 auto; background: var(--surface); backdrop-filter: blur(16px); padding: 3rem; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <form id="joinForm" onsubmit="submitJoinForm(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="e.g., John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="joinEmail" placeholder="name@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required pattern="(?=.*[!@#$%^&*]).{6,}" title="Must be at least 6 characters long and include at least one special character (!@#$%^&*).">
+                </div>
+                
+                <div class="form-group">
+                    <label>Participation Type</label>
+                    <select id="partType" required onchange="toggleMembers(this.value)">
+                        <option value="solo">Solo / Individual</option>
+                        <option value="family">Family / Household</option>
+                        <option value="organization">Organization / Business</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="membersGroup" style="display: none;">
+                    <label>Number of Members</label>
+                    <input type="number" id="memberCount" min="2" placeholder="How many people?">
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Vehicle Type</label>
+                    <select required>
+                        <option value="none">No Vehicle / Public Transit</option>
+                        <option value="bicycle">Bicycle</option>
+                        <option value="two-wheeler">2-Wheeler (Scooter/Bike)</option>
+                        <option value="four-wheeler">4-Wheeler (Car)</option>
+                        <option value="commercial">Commercial Vehicle</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitJoinBtn">Complete Registration</button>
+            </form>
+        </div>
+    </main>
+
+    <main id="loginView" style="display: none; padding: 7rem 5% 4rem; min-height: 100vh; background: var(--bg-color);">
+        <div style="display: flex; align-items: center; justify-content: center; width: 100%;">
+            <div style="width: 100%; max-width: 950px; display: flex; flex-wrap: wrap; background: var(--surface); border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid var(--border);">
+                
+                <!-- Left Branding Panel -->
+                <div style="flex: 1; min-width: 350px; background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 3rem; color: white; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -30%; left: -20%; width: 150%; height: 150%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%); transform: rotate(45deg); pointer-events: none;"></div>
+                    
+                    <div style="position: relative; z-index: 10;">
+                        <a href="#" class="logo" style="color: white; font-size: 2rem; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Eco<span style="color: #d1fae5;">Bin</span>
+                        </a>
+                        
+                        <h2 style="font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem;">Welcome Back to Greener Cities.</h2>
+                        <p style="font-size: 1.05rem; color: rgba(255,255,255,0.9); line-height: 1.6;">Access your dashboard to track your environmental impact, redeem local rewards, and manage your account seamlessly.</p>
+                    </div>
+                </div>
+
+                <!-- Right Form Panel -->
+                <div style="flex: 1; min-width: 350px; padding: 4rem 3.5rem; background: var(--surface);">
+                    <div style="margin-bottom: 2.5rem;">
+                        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Sign In</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your email and password to continue.</p>
+                    </div>
+
+                    <form id="loginForm" onsubmit="submitLoginForm(event)">
+                        <div class="form-group">
+                            <label style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); display: block; margin-bottom: 8px;">Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="name@example.com" required style="width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: all 0.3s; outline: none; background: #f8fafc;" onfocus="this.style.background='white'; this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 4px rgba(16, 185, 129, 0.1)'" onblur="this.style.background='#f8fafc'; this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 1.5rem;">
+                            <label style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); display: block; margin-bottom: 8px;">Password</label>
+                            <input type="password" placeholder="••••••••" required pattern="(?=.*[!@#$%^&*]).{6,}" title="Must be at least 6 characters long and include at least one special character (!@#$%^&*)." style="width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: all 0.3s; outline: none; background: #f8fafc;" onfocus="this.style.background='white'; this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 4px rgba(16, 185, 129, 0.1)'" onblur="this.style.background='#f8fafc'; this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0 2rem; font-size: 0.9rem;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; color: var(--text-main);">
+                                <input type="checkbox" style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;"> Remember me
+                            </label>
+                            <a href="#" onclick="showPage('recoverView'); return false;" style="color: var(--primary); text-decoration: none; font-weight: 600; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitLoginBtn" style="width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 600; font-size: 1.05rem; cursor: pointer; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 15px 25px rgba(16, 185, 129, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(16, 185, 129, 0.2)'">Sign In</button>
+                        
+                        <div style="text-align: center; margin-top: 2rem; position: relative;">
+                            <hr style="border: 0; border-top: 1px solid var(--border); position: absolute; top: 50%; left: 0; width: 100%; z-index: 1;">
+                            <span style="background: var(--surface); padding: 0 15px; position: relative; z-index: 2; color: var(--text-muted); font-size: 0.9rem;">New to EcoBin?</span>
+                        </div>
+                        
+                        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem;">
+                            <a href="#" onclick="showPage('participateView'); return false;" style="color: var(--primary); font-weight: 600; text-decoration: none; display: inline-block; padding: 12px 24px; border: 1.5px solid var(--primary); border-radius: 50px; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='var(--primary)'">Create an Account</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Password Recovery View -->
+    <main id="recoverView" style="display: none; padding: 7rem 5% 4rem; min-height: 100vh; background: var(--bg-color);">
+        <div style="display: flex; align-items: center; justify-content: center; width: 100%;">
+            <div style="width: 100%; max-width: 500px; padding: 4rem 3.5rem; background: var(--surface); border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.08); border: 1px solid var(--border); position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, var(--primary), var(--secondary));"></div>
+                
+                <div style="margin-bottom: 2rem; text-align: center;">
+                    <div style="width: 64px; height: 64px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary);">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Reset Password</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your email and create a new secure password.</p>
+                </div>
+
+                <form id="recoverForm" onsubmit="submitRecoverForm(event)">
+                    <div class="form-group">
+                        <label style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); display: block; margin-bottom: 8px;">Registered Email Address</label>
+                        <input type="email" id="recoverEmail" placeholder="name@example.com" required style="width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: all 0.3s; outline: none; background: #f8fafc;" onfocus="this.style.background='white'; this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 4px rgba(16, 185, 129, 0.1)'" onblur="this.style.background='#f8fafc'; this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); display: block; margin-bottom: 8px;">New Password</label>
+                        <input type="password" placeholder="••••••••" required pattern="(?=.*[!@#$%^&*]).{6,}" title="Must be at least 6 characters long and include at least one special character (!@#$%^&*)." style="width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: all 0.3s; outline: none; background: #f8fafc;" onfocus="this.style.background='white'; this.style.borderColor='var(--primary)'; this.style.boxShadow='0 0 0 4px rgba(16, 185, 129, 0.1)'" onblur="this.style.background='#f8fafc'; this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitRecoverBtn" style="width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 600; font-size: 1.05rem; cursor: pointer; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); transition: all 0.3s; margin-top: 2rem;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 15px 25px rgba(16, 185, 129, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(16, 185, 129, 0.2)'">Update Password</button>
+                    
+                    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem;">
+                        <a href="#" onclick="showPage('loginView'); return false;" style="color: var(--text-muted); font-weight: 600; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--text-main)'" onmouseout="this.style.color='var(--text-muted)'">&larr; Back to Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    
+
+<main id="profileView" style="display: none; padding: 6rem 5% 4rem; min-height: 100vh; background: var(--bg-color);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; padding-top: 2rem;">
+            
+            <!-- Left Profile Sidebar -->
+            <div style="flex: 1; min-width: 320px; max-width: 400px; display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <!-- Profile Identity Card -->
+                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 3rem 2rem; border-radius: 24px; color: white; text-align: center; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25); position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20%; right: -20%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%); pointer-events: none;"></div>
+                    
+                    <div style="width: 100px; height: 100px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 1.5rem; color: var(--primary); box-shadow: 0 10px 20px rgba(0,0,0,0.1); position: relative; z-index: 10;">
+                        🌿
+                    </div>
+                    <h3 id="profileNameDisplay" style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; position: relative; z-index: 10; letter-spacing: -0.5px;">Eco Guardian</h3>
+                    <p style="font-size: 0.95rem; color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; font-weight: 500; position: relative; z-index: 10;">Level 5 • Top 10% in locality</p>
+                    
+                    <div style="width: 100%; background: rgba(0,0,0,0.2); border-radius: 10px; height: 8px; overflow: hidden; position: relative; z-index: 10;">
+                        <div style="width: 75%; background: white; height: 100%; border-radius: 10px;"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 0.8rem; position: relative; z-index: 10; font-weight: 500;">250 pts to Level 6</p>
+                </div>
+                
+                <!-- Account Settings Card -->
+                <div style="background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border);">
+                    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        Account Settings
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </h3>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+                        <div style="width: 45px; height: 45px; border-radius: 12px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; display: flex; align-items: center; justify-content: center;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem;">Participation Type</p>
+                            <h4 id="profilePartDisplay" style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Family / Household (4)</h4>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                        <div style="width: 45px; height: 45px; border-radius: 12px; background: rgba(244, 63, 94, 0.1); color: #f43f5e; display: flex; align-items: center; justify-content: center;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem;">Primary Vehicle</p>
+                            <h4 id="profileVehicleDisplay" style="font-size: 1rem; font-weight: 700; color: var(--text-main);">2-Wheeler (Scooter/Bike)</h4>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openEditProfileModal()" style="width: 100%; padding: 14px; background: white; border: 1.5px solid var(--border); border-radius: 12px; font-weight: 700; color: var(--text-main); font-size: 0.95rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-color)'; this.style.borderColor='var(--text-muted)'" onmouseout="this.style.background='white'; this.style.borderColor='var(--border)'">Edit Profile Details</button>
+                </div>
+            </div>
+            
+            <!-- Right Main Content Pane -->
+            <div style="flex: 2; min-width: 400px; display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <!-- Welcome Banner -->
+                <div style="background: white; padding: 2.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+                    <div>
+                        <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -0.5px;">Hello, Eco Champion! 👋</h2>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; font-weight: 400;">Here is a summary of your environmental impact and active rewards.</p>
+                    </div>
+                    <button onclick="showPage('homeView'); window.scrollTo(0, document.getElementById('locator').offsetTop);" style="background: var(--primary); color: white; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: 0 10px 20px rgba(16,185,129,0.25); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 15px 25px rgba(16,185,129,0.35)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(16,185,129,0.25)'">Explore Live Map</button>
+                </div>
+                
+                <!-- Impact Metrics Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div style="background: white; padding: 2.5rem 1.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); text-align: center; position: relative; overflow: hidden; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                         <div style="position: absolute; top: -10%; left: -10%; width: 120px; height: 120px; background: rgba(14, 165, 233, 0.05); border-radius: 50%;"></div>
+                         <div style="font-size: 3.5rem; margin-bottom: 1rem; position: relative; z-index: 10;">💨</div>
+                         <div style="font-weight: 800; font-size: 2.8rem; color: #0ea5e9; margin-bottom: 0.2rem; line-height: 1; letter-spacing: -1px; position: relative; z-index: 10;">45 <span style="font-size: 1.2rem; font-weight: 700;">kg</span></div>
+                         <div style="font-size: 1rem; color: var(--text-muted); font-weight: 600; position: relative; z-index: 10;">Oxygen Saved</div>
+                    </div>
+                    <div style="background: white; padding: 2.5rem 1.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); text-align: center; position: relative; overflow: hidden; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                         <div style="position: absolute; top: -10%; right: -10%; width: 120px; height: 120px; background: rgba(16, 185, 129, 0.05); border-radius: 50%;"></div>
+                         <div style="font-size: 3.5rem; margin-bottom: 1rem; position: relative; z-index: 10;">♻️</div>
+                         <div style="font-weight: 800; font-size: 2.8rem; color: var(--primary); margin-bottom: 0.2rem; line-height: 1; letter-spacing: -1px; position: relative; z-index: 10;">128 <span style="font-size: 1.2rem; font-weight: 700;">kg</span></div>
+                         <div style="font-size: 1rem; color: var(--text-muted); font-weight: 600; position: relative; z-index: 10;">Waste Recycled</div>
+                    </div>
+                    <!-- Ranking Card inserted as a full horizontal block or third column -->
+                    <div onclick="document.getElementById('leaderboardModal').classList.add('active'); document.body.style.overflow='hidden';" style="cursor: pointer; background: white; padding: 2.5rem 1.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); text-align: center; position: relative; overflow: hidden; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#f59e0b'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--border)'">
+                         <div style="position: absolute; bottom: -10%; left: 50%; width: 120px; height: 120px; transform: translateX(-50%); background: rgba(245, 158, 11, 0.05); border-radius: 50%;"></div>
+                         <div style="font-size: 3.5rem; margin-bottom: 1rem; position: relative; z-index: 10;">🏆</div>
+                         <div style="font-weight: 800; font-size: 2.8rem; color: #f59e0b; margin-bottom: 0.2rem; line-height: 1; letter-spacing: -1px; position: relative; z-index: 10;">#12</div>
+                         <div style="font-size: 1rem; color: var(--text-muted); font-weight: 600; position: relative; z-index: 10;">Local Area Rank</div>
+                    </div>
+                </div>
+
+                <!-- Rewards List -->
+                <div style="background: white; padding: 2.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3 style="font-size: 1.6rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">Rewards Hub</h3>
+                        <span style="background: #fef3c7; color: #d97706; padding: 8px 18px; border-radius: 50px; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.15); display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 2,450 pts</span>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                        <!-- Track Item (Priority) -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.8rem; border: 2px solid var(--primary); border-radius: 20px; background: rgba(16, 185, 129, 0.02); position: relative; overflow: hidden; flex-wrap: wrap; gap: 1rem;">
+                            <div style="position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--primary);"></div>
+                            <div style="display: flex; align-items: center; gap: 18px;">
+                                <div style="width: 55px; height: 55px; background: rgba(14, 165, 233, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">🚇</div>
+                                <div>
+                                    <h4 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.3rem;">Transit Pass Target</h4>
+                                    <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 500;">You are <strong style="color: var(--secondary);">550 pts away</strong> to earn this!</p>
+                                </div>
+                            </div>
+                            <button onclick="showPage('participateView'); setTimeout(() => document.getElementById('rewards').scrollIntoView({behavior: 'smooth'}), 100);" style="background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 15px rgba(16, 185, 129, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 12px 20px rgba(16, 185, 129, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 15px rgba(16, 185, 129, 0.2)'">View Catalog</button>
+                        </div>
+
+                        <!-- Redeemed Item -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 1.8rem; border: 1.5px solid var(--bg-color); border-radius: 20px; background: white; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--bg-color)'">
+                            <div style="display: flex; align-items: center; gap: 18px;">
+                                <div style="width: 55px; height: 55px; background: rgba(16, 185, 129, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">☕</div>
+                                <div>
+                                    <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Free Coffee Redeemed</h4>
+                                    <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">Green Bean Cafe • 2 days ago</p>
+                                </div>
+                            </div>
+                            <span style="font-weight: 800; color: var(--text-muted); font-size: 1.05rem; background: var(--bg-color); padding: 6px 14px; border-radius: 12px;">-500 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal-overlay" id="leaderboardModal">
+        <div class="modal-content" style="max-width: 500px; padding: 0; overflow: hidden; border-radius: 24px;">
+            <div style="background: linear-gradient(135deg, #f59e0b, #fbbf24); padding: 2.5rem 2rem; color: white; text-align: center; position: relative;">
+                <button onclick="document.getElementById('leaderboardModal').classList.remove('active'); document.body.style.overflow='auto';" style="position: absolute; top: 1rem; right: 1rem; background: var(--surface); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">&times;</button>
+                <div style="font-size: 3.5rem; margin-bottom: 0.5rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">🏆</div>
+                <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.2rem; letter-spacing: -0.5px;">Community Top 5</h2>
+                <p style="font-size: 1rem; opacity: 0.95; margin: 0; font-weight: 500;">See who is leading the green revolution.</p>
+            </div>
+            
+            <div style="padding: 1.5rem; max-height: 450px; overflow-y: auto; background: var(--bg-color);">
+                
+                <!-- Rank 1 -->
+                <div style="display: flex; align-items: center; background: var(--surface); padding: 1.2rem; border-radius: 16px; margin-bottom: 1rem; border: 2px solid #f59e0b; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.03);">
+                    <div style="position: absolute; top: -8px; left: -8px; background: #f59e0b; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);">1</div>
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: #fef3c7; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 15px;">🌟</div>
+                    <div style="flex: 1;">
+                        <h4 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.2rem;">Sarah Jenkins</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0; font-weight: 600;">Eco Master • Level 8</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 800; color: #f59e0b; font-size: 1.2rem;">14,500</span>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0; font-weight: 700; text-transform: uppercase;">Points</p>
+                    </div>
+                </div>
+
+                <!-- Rank 2 -->
+                <div style="display: flex; align-items: center; background: var(--surface); padding: 1.2rem; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                    <div style="width: 32px; font-weight: 800; color: var(--text-muted); font-size: 1.1rem; text-align: center;">2</div>
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 15px; margin-left: 5px;">🌊</div>
+                    <div style="flex: 1;">
+                        <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.2rem;">David Chen</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0; font-weight: 600;">Eco Champion • Level 7</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 800; color: var(--text-main); font-size: 1.1rem;">12,200</span>
+                    </div>
+                </div>
+
+                <!-- Rank 3 -->
+                <div style="display: flex; align-items: center; background: var(--surface); padding: 1.2rem; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                    <div style="width: 32px; font-weight: 800; color: var(--text-muted); font-size: 1.1rem; text-align: center;">3</div>
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 15px; margin-left: 5px;">🍃</div>
+                    <div style="flex: 1;">
+                        <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.2rem;">Green Society</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0; font-weight: 600;">Organization • Level 6</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 800; color: var(--text-main); font-size: 1.1rem;">10,800</span>
+                    </div>
+                </div>
+
+                <!-- Rank 4 -->
+                <div style="display: flex; align-items: center; background: var(--surface); padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--border); opacity: 0.85;">
+                    <div style="width: 32px; font-weight: 800; color: var(--text-muted); font-size: 1.1rem; text-align: center;">4</div>
+                    <div style="flex: 1; margin-left: 15px;">
+                        <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.1rem;">Michael T.</h4>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 700; color: var(--text-muted); font-size: 1.05rem;">9,400</span>
+                    </div>
+                </div>
+                
+                <!-- Rank 5 -->
+                <div style="display: flex; align-items: center; background: var(--surface); padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 1.5rem; border: 1px solid var(--border); opacity: 0.85;">
+                    <div style="width: 32px; font-weight: 800; color: var(--text-muted); font-size: 1.1rem; text-align: center;">5</div>
+                    <div style="flex: 1; margin-left: 15px;">
+                        <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.1rem;">Emma & Family</h4>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 700; color: var(--text-muted); font-size: 1.05rem;">8,950</span>
+                    </div>
+                </div>
+
+                <!-- User Rank -->
+                <div style="display: flex; align-items: center; background: var(--primary); padding: 1.2rem; border-radius: 16px; color: white; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.25);">
+                    <div style="width: 32px; font-weight: 800; color: rgba(255,255,255,0.9); font-size: 1.15rem; text-align: center;">12</div>
+                    <div style="flex: 1; margin-left: 15px;">
+                        <h4 style="font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 0.2rem;">You (Eco Guardian)</h4>
+                        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin: 0; font-weight: 500;">Keep going to reach Top 10!</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-weight: 800; color: white; font-size: 1.2rem;">4,250</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile Details</h3>
+                <button class="close-btn" onclick="closeEditProfileModal()">&times;</button>
+            </div>
+            
+            <form id="editProfileForm" onsubmit="submitEditProfile(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName" value="Eco Guardian" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Participation Type</label>
+                    <select id="editPartType" required onchange="toggleEditMembers(this.value)">
+                        <option value="solo">Solo / Individual</option>
+                        <option value="family">Family / Household</option>
+                        <option value="organization">Organization / Business</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="editMembersGroup" style="display: none;">
+                    <label>Number of Members</label>
+                    <input type="number" id="editMemberCount" min="2" value="4">
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Vehicle</label>
+                    <select id="editVehicle" required>
+                        <option value="none">No Vehicle / Public Transit</option>
+                        <option value="bicycle">Bicycle</option>
+                        <option value="two-wheeler">2-Wheeler (Scooter/Bike)</option>
+                        <option value="four-wheeler">4-Wheeler (Car)</option>
+                        <option value="commercial">Commercial Vehicle</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitEditProfileBtn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Eco<span>Bin</span>
+                </a>
+                <p>Empowering municipalities with data-driven waste management systems. Designing a greener tomorrow.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Hardware Specs</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 EcoBin Integrated Systems. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
